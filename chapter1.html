@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 - Entroverse</title>
+
+<!-- Elegant bold font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+  html, body{width:100%;height:100%;overflow-x:hidden;background:none;color:#fff;}
+  canvas{position:fixed;top:0;left:0;z-index:-1;display:block;}
+
+  header{
+    text-align:center;
+    padding:2rem;
+    color:#ff99ff;
+  }
+
+  .title{
+    font-size:3rem;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    letter-spacing:0.15em;
+  }
+
+  .tagline{
+    margin-top:0.5rem;
+    font-size:1rem;
+    color:#d6a6ff;
+    opacity:0.85;
+  }
+
+  .chapter-container{
+    max-width:800px;
+    margin:2rem auto;
+    padding:1.5rem 2rem;
+    background: rgba(255,255,255,0.12); /* slightly darker */
+    border-left:3px solid #ff00ff;
+    border-radius:8px;
+    line-height:1.7;
+    font-size:1rem;
+    color:#ddd;
+  }
+
+  .chapter-container h2{
+    color:#ff99ff;
+    margin-bottom:1rem;
+  }
+
+  .chapter-container p{
+    margin-bottom:1rem;
+  }
+
+  .back-link{
+    display:inline-block;
+    text-align:center;
+    margin:2rem auto;
+    color:#ddd;
+    text-decoration:none;
+    font-size:1rem;
+    padding:0.3rem 0.5rem;
+    border-radius:4px;
+    transition: color 0.3s;
+  }
+  .back-link:hover{
+    color:#ff99ff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">ENTROVERSE</div>
+  <div class="tagline">Chapter 1: Teaching a Classroom of Qubits</div>
+</header>
+
+<div class="chapter-container">
+  <h2>Teaching a Classroom of Qubits</h2>
+
+  <p>
+    Over the years I have read a series of rather intricate texts trying to explain this peculiar concept of the quantum underworld. Well, I am no epitome of wisdom, but what I do understand is a fraction of this not-so-popular, addictingly fascinating world of Quantum.
+  </p>
+
+  <p>
+    Well, most quantum analogies start in weird and puzzling ways. An analogy that has always befriended me is imagining a classroom of students, but the students are qubits. The fundamentals of Quantum Science are built with qubits. They are just a cooler version of bits as I like to think of it.
+  </p>
+
+  <p>
+    A common misthought is qubits exist in a dual state which is not entirely incorrect but just a vague simulation. Better painting would be to think of it as a particle that exists in a superposition of possible states, indeed not very ideal to visualize hence the classroom of qubits shall help.
+  </p>
+
+  <p>
+    Imagine you are a teacher and it's the first day of class, outside the classroom a wave of nervousness and curiosity passes through you. You are not very aware of the students you have inside unless you walk in.
+  </p>
+
+  <p>
+    Well to simplify this analogy, let's assume the classroom of qubits as kindergartens. The young mind is often a wavering thought i.e. changes its pattern of response to the circumstance. Not exactly that but more like a child with all possible patterns of behavior in the state of superposition in them, but unless we measure (in this case interact with them) no outcome exists. This is the state of superposition. An important distinction would be to not base the behavior of emotions but just adapt to emotions as an analogy, in reality the state of response depends on the parameters. Thus before a teacher walks in all the possibilities exist in one reality — no outcome is defined yet but on an interaction with the class we get a fixed output. To safely conclude: outcome is not defined until measured.
+  </p>
+
+  <p>
+    Let's say the principal of the school had instructed a few students to follow special rules. Let's say 6 students were divided in pairs and been told that if your partner stands you sit. Here we see how the state of another student depends on their partner. This is entanglement. Although the entangled state will only show when measured (in this case), when the teacher walks into the classroom she can perhaps identify the entangled pairs.
+  </p>
+</div>
+
+<a href="index.html" class="back-link">← Back to Home</a>
+
+
+<script>
+const canvas = document.createElement('canvas');
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  width = canvas.width;
+  height = canvas.height;
+});
+
+let radius = 0;
+let growing = true;
+
+function animate() {
+  // subtle motion trail
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.fillRect(0,0,width,height);
+
+  // subtle nebula background
+  const nebula = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width/1.5);
+  nebula.addColorStop(0, 'rgba(30,0,50,0.3)');
+  nebula.addColorStop(0.5, 'rgba(60,0,90,0.25)');
+  nebula.addColorStop(1, 'rgba(0,0,0,0.25)');
+  ctx.fillStyle = nebula;
+  ctx.fillRect(0,0,width,height);
+
+  // expanding central glow
+  const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, radius);
+  gradient.addColorStop(0, 'rgba(255,150,255,0.15)');
+  gradient.addColorStop(0.7, 'rgba(150,0,150,0.05)');
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,width,height);
+
+  // animate radius
+  if(growing){
+    radius += 0.5;
+    if(radius > width/2) growing = false;
+  } else {
+    radius -= 0.5;
+    if(radius < 50) growing = true;
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

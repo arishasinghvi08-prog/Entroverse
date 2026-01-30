@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entroverse</title>
+
+<!-- Elegant bold font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+  html, body{width:100%;height:100%;overflow:hidden;background:none;color:#fff;}
+  canvas{position:fixed;top:0;left:0;z-index:-1;display:block;}
+
+  header{
+    text-align:center;
+    padding:2.5rem;
+    color:#ff99ff;
+  }
+
+  .title{
+    font-size:3.2rem;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    letter-spacing:0.2em;
+  }
+
+  .tagline{
+    margin-top:0.6rem;
+    font-size:1rem;
+    font-family:'Segoe UI', sans-serif;
+    letter-spacing:0.15em;
+    color:#d6a6ff;
+    opacity:0.85;
+  }
+
+  /* About Section */
+  .about-container {
+    max-width: 700px;
+    margin: 1.5rem auto;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid #d98cff;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #ddd;
+    line-height: 1.6;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+
+    /* Scroll animation defaults */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .about-container.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .blog-container{max-width:800px;margin:2rem auto;padding:0 1rem;background:transparent;}
+
+  .blog-post{
+    background: rgba(255,255,255,0.05);
+    border-left:3px solid #ff00ff;
+    padding:1.5rem;
+    margin-bottom:1.5rem;
+    border-radius:8px;
+  }
+
+  .blog-post h2{color:#ff99ff;margin-bottom:0.5rem;}
+  .blog-post a{text-decoration:none;color:#ddd;}
+  .blog-post a:hover{color:#ff99ff;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">ENTROVERSE</div>
+  <div class="tagline">where entanglement originates from disorder</div>
+</header>
+
+<!-- About Section -->
+<div class="about-container" id="about">
+  <p>
+    I’ve personally found the world of quantum mechanics very cool. I don’t know everything, but I love reading and exploring it. Over time, I’ve picked up a few things that I want to share — and that’s why I started these blogs.
+  </p>
+</div>
+
+<div class="blog-container">
+  <div class="blog-post">
+    <h2><a href="chapter1.html">Chapter 1: Teaching a Classroom of Qubits</a></h2>
+    <p>Click to read the full chapter!</p>
+  </div>
+  <div class="blog-post">
+    <h2><a href="#">Chapter 2</a></h2>
+    <p>coming soon!</p>
+  </div>
+</div>
+
+<script>
+const canvas = document.createElement('canvas');
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  width = canvas.width;
+  height = canvas.height;
+});
+
+// Track mouse
+const mouse = { x: width/2, y: height/2 };
+window.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+// Filled entangled spheres
+class Sphere {
+  constructor(angle, radiusOrbit, colorStart, colorEnd) {
+    this.centerX = width/2;
+    this.centerY = height/2;
+    this.angle = angle;
+    this.radiusOrbit = radiusOrbit;
+    this.colorStart = colorStart;
+    this.colorEnd = colorEnd;
+    this.speed = 0.01;
+    this.radius = 95;
+    this.x = this.centerX;
+    this.y = this.centerY;
+  }
+
+  update() {
+    this.angle += this.speed;
+
+    const baseX = this.centerX + Math.cos(this.angle) * this.radiusOrbit;
+    const baseY = this.centerY + Math.sin(this.angle) * this.radiusOrbit;
+
+    const dx = mouse.x - baseX;
+    const dy = mouse.y - baseY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    let attractionStrength = 0;
+    if (dist < 200) {
+      attractionStrength = (200 - dist) / 200;
+    }
+
+    const targetX = this.centerX;
+    const targetY = this.centerY;
+
+    this.x = baseX + (targetX - baseX) * attractionStrength * 0.5;
+    this.y = baseY + (targetY - baseY) * attractionStrength * 0.5;
+  }
+
+  draw() {
+    const gradient = ctx.createRadialGradient(
+      this.x - this.radius/3, this.y - this.radius/3, this.radius * 0.2,
+      this.x, this.y, this.radius
+    );
+    gradient.addColorStop(0, this.colorStart);
+    gradient.addColorStop(1, this.colorEnd);
+
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+  }
+}
+
+let sphere1 = new Sphere(0, 100, '#d98cff', '#5a007a');
+let sphere2 = new Sphere(Math.PI, 100, '#5a007a', '#d98cff');
+
+function animate(){
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.fillRect(0,0,width,height);
+
+  const nebula = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width/1.5);
+  nebula.addColorStop(0, 'rgba(30,0,50,0.3)');
+  nebula.addColorStop(0.5, 'rgba(60,0,90,0.25)');
+  nebula.addColorStop(1, 'rgba(0,0,0,0.25)');
+  ctx.fillStyle = nebula;
+  ctx.fillRect(0,0,width,height);
+
+  sphere1.update();
+  sphere2.update();
+  sphere1.draw();
+  sphere2.draw();
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Scroll-triggered fade-in for About section
+const aboutSection = document.getElementById('about');
+
+function checkAboutVisibility() {
+  const rect = aboutSection.getBoundingClientRect();
+  if(rect.top < window.innerHeight - 100) {
+    aboutSection.classList.add('show');
+  }
+}
+
+window.addEventListener('scroll', checkAboutVisibility);
+window.addEventListener('load', checkAboutVisibility);
+
+</script>
+
+</body>
+</html>
